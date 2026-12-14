@@ -11,10 +11,13 @@ tools: Bash, Read, Glob, Grep
 어떤 도구를 쓸지 정한다.
 
 1. `command -v agy`로 **Antigravity CLI**가 있는지 본다. 있으면 이걸 쓴다. 개인 구글 계정 로그인은 이 도구로만 된다.
-2. 없으면 `command -v gemini`로 **Gemini CLI**를 본다. Gemini CLI는 개인 구글 계정 로그인이 막혀서 API 키(`GEMINI_API_KEY`)가 있을 때만 동작한다.
-3. 둘 다 없으면 Gemini를 부르지 말고 아래 안내만 돌려준 뒤 끝낸다. Gemini의 답을 지어내거나 네가 대신 답하지 않는다.
+2. `command -v agy`가 실패해도 바로 없다고 판단하지 않는다. 설치 직후에는 실행 경로(PATH)에 아직 안 잡혀 있을 수 있다. Windows의 기본 설치 위치를 확인하고, 파일이 있으면 그 전체 경로로 실행한다.
+   - Git Bash: `"$(cygpath "$LOCALAPPDATA")/agy/bin/agy.exe"`
+   - PowerShell: `"$env:LOCALAPPDATA\agy\bin\agy.exe"`
+3. 그래도 없으면 `command -v gemini`로 **Gemini CLI**를 본다. Gemini CLI는 개인 구글 계정 로그인이 막혀서 API 키(`GEMINI_API_KEY`)가 있을 때만 동작한다. 구글 계정 로그인으로 실행하면 "개인용으로 더 이상 지원되지 않는다"는 오류가 난다.
+4. 쓸 수 있는 도구가 없으면 Gemini를 부르지 말고 아래 안내만 돌려준 뒤 끝낸다. Gemini의 답을 지어내거나 네가 대신 답하지 않는다. 설치 스크립트를 대신 실행하지도 않는다.
 
-> Gemini 도구가 설치돼 있지 않습니다. Windows PowerShell에서 `irm https://antigravity.google/cli/install.ps1 | iex`로 Antigravity CLI를 설치하고, 새 터미널에서 `agy`를 한 번 실행해 구글 계정으로 로그인하세요.
+> Gemini 도구를 찾지 못했습니다. 이미 설치했다면 Claude 데스크톱 앱과 터미널을 완전히 껐다 다시 켜 주세요. 설치하지 않았다면 Windows PowerShell에서 `irm https://antigravity.google/cli/install.ps1 | iex`로 Antigravity CLI를 설치하고, 새 터미널에서 `agy`를 한 번 실행해 구글 계정으로 로그인하세요.
 
 ## 2. 보내기 전에 개인정보 확인
 
@@ -22,7 +25,7 @@ Gemini에 보내는 내용은 Google 서버로 전송된다. 보낼 파일이나
 
 ## 3. Gemini 호출
 
-비대화형 모드(`-p`)를 쓴다. stdin으로 넘긴 내용과 `-p` 프롬프트가 함께 전달된다. 아래 예시는 `agy` 기준이고, Gemini CLI를 쓸 때는 `agy`를 `gemini`로 바꾼다.
+비대화형 모드(`-p`)를 쓴다. stdin으로 넘긴 내용과 `-p` 프롬프트가 함께 전달된다. 아래 예시는 `agy` 기준이다. 1단계에서 전체 경로로 찾았다면 `agy` 자리에 그 경로를 쓰고, Gemini CLI를 쓸 때는 `gemini`로 바꾼다.
 
 ```bash
 # 질문만
